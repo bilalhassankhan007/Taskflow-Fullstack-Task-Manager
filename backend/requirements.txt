@@ -1,0 +1,135 @@
+
+# =========================================================
+# 1) CORE FASTAPI BACKEND
+# Main framework and ASGI server
+# =========================================================
+fastapi==0.115.0          # Main API framework
+starlette==0.38.6         # Underlying ASGI toolkit used by FastAPI
+uvicorn==0.30.6           # Local ASGI development server
+h11==0.16.0               # HTTP core dependency for uvicorn
+httptools==0.7.1          # Faster HTTP parser for uvicorn
+watchfiles==1.1.1         # Auto-reload support during development
+websockets==13.1          # WebSocket support for ASGI apps
+
+
+# =========================================================
+# 2) DATABASE / ORM
+# PostgreSQL and SQLAlchemy stack
+# =========================================================
+SQLAlchemy==2.0.35        # ORM for database models and queries
+greenlet==3.1.1           # SQLAlchemy internal dependency
+psycopg[binary]==3.2.3    # PostgreSQL driver
+asyncpg==0.29.0           # Async PostgreSQL driver (only needed if using async DB access)
+alembic==1.13.2           # Database migrations
+Mako==1.3.10              # Template dependency used by Alembic
+
+
+# =========================================================
+# 3) CONFIG / ENVIRONMENT
+# Environment variable and config loading
+# =========================================================
+pydantic==2.9.2           # Data validation and request/response schemas
+pydantic_core==2.23.4     # Core validation engine for Pydantic
+pydantic-settings==2.5.2  # Settings management from .env
+python-dotenv==1.0.1      # Load environment variables from .env
+annotated-types==0.7.0    # Type helpers used by Pydantic
+typing_extensions==4.15.0 # Extra typing support
+
+
+# =========================================================
+# 4) REQUEST / RESPONSE / API UTILITIES
+# HTTP client, parsing, validation helpers
+# =========================================================
+httpx==0.27.2             # HTTP client, useful for testing or external APIs
+httpcore==1.0.9           # Core dependency of httpx
+anyio==4.13.0             # Async compatibility layer
+sniffio==1.3.1            # Async framework detection
+idna==3.11                # Internationalized domain handling
+certifi==2026.2.25        # SSL certificates
+charset-normalizer==3.4.6 # Character encoding support
+urllib3==2.6.3            # HTTP utility layer
+requests==2.32.3          # Synchronous HTTP client
+
+
+# =========================================================
+# 5) AUTH / SECURITY
+# Authentication and password/security utilities
+# =========================================================
+bcrypt==5.0.0             # Password hashing
+passlib==1.7.4            # Password hashing helper library
+cryptography==46.0.6      # Core cryptography package
+cffi==2.0.0               # Dependency for cryptography
+pycparser==3.0            # Dependency for cffi
+python-jose==3.3.0        # JWT token handling
+ecdsa==0.19.2             # JWT crypto dependency
+rsa==4.9.1                # JWT crypto dependency
+pyasn1==0.6.3             # RSA dependency
+email_validator==2.2.0    # Email validation support
+dnspython==2.8.0          # Dependency for email validation
+python-multipart==0.0.9   # Form-data/file upload support
+
+
+# =========================================================
+# 6) BACKGROUND JOBS / TASK QUEUE
+# Only needed if using Celery + Redis
+# =========================================================
+celery==5.4.0             # Background task queue
+amqp==5.3.1               # Messaging protocol dependency for Celery
+billiard==4.2.4           # Multiprocessing dependency for Celery
+kombu==5.6.2              # Messaging layer for Celery
+vine==5.1.0               # Celery dependency
+redis==5.0.8              # Redis client, often used as Celery broker/backend
+click-didyoumean==0.3.1   # Celery CLI helper
+click-plugins==1.1.1.2    # CLI plugin support
+click-repl==0.3.0         # Interactive CLI support
+prompt_toolkit==3.0.52    # CLI prompt handling
+wcwidth==0.6.0            # Terminal width dependency
+
+
+# =========================================================
+# 7) TESTING
+# Unit/integration test dependencies
+# =========================================================
+pytest==8.3.3             # Main testing framework
+pytest-asyncio==0.24.0    # Async test support
+iniconfig==2.3.0          # pytest dependency
+pluggy==1.6.0             # pytest plugin system
+
+
+# =========================================================
+# 8) CODE QUALITY / DEV TOOLS
+# Formatting, linting, typing
+# =========================================================
+black==24.8.0             # Code formatter
+flake8==7.1.1             # Linter
+isort==5.13.2             # Import sorter
+mypy==1.11.2              # Static type checking
+mypy_extensions==1.1.0    # mypy dependency
+pycodestyle==2.12.1       # flake8 dependency
+pyflakes==3.2.0           # flake8 dependency
+mccabe==0.7.0             # flake8 complexity checker
+pathspec==1.0.4           # black dependency
+platformdirs==4.9.4       # black dependency
+
+
+# =========================================================
+# 9) DEPLOYMENT / PRODUCTION
+# Production server and logging helpers
+# =========================================================
+gunicorn==23.0.0          # Production WSGI/ASGI process manager
+packaging==26.0           # Version parsing utility
+loguru==0.7.2             # Logging utility
+colorama==0.4.6           # Windows terminal color support
+win32_setctime==1.2.0     # Windows timestamp helper
+
+
+# ========================================================= 
+# 10) DATE / TIME / MISC HELPERS
+# Small utility dependencies
+# =========================================================
+python-dateutil==2.9.0.post0 # Date parsing helpers
+six==1.17.0                  # Compatibility helper
+tzdata==2025.3               # Timezone database
+PyYAML==6.0.3                # YAML parsing support
+MarkupSafe==3.0.3            # Safe string rendering
+click==8.3.1                 # CLI framework used by many tools
